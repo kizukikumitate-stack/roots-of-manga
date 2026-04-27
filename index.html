@@ -183,6 +183,8 @@
 ═══════════════════════════════════════════ -->
 <meta name="theme-color" content="#1a1410">
 <meta name="color-scheme" content="light">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Serif+JP:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -1765,56 +1767,9 @@ body.jp .note-submit-prompt span {
     </div>
 
     <!-- JAPAN SVG MAP -->
-    <svg id="japan-map" viewBox="30 40 770 780" xmlns="http://www.w3.org/2000/svg">
-      <path id="hokkaido" class="pref-path has-creator" data-pref="hokkaido" d="M478,90 L510,72 L570,62 L640,60 L700,68 L750,88 L770,118 L768,152 L750,178 L720,196 L680,205 L635,208 L590,210 L555,205 L520,195 L490,180 L468,158 L462,130 Z"/>
-      <path id="aomori" class="pref-path" data-pref="aomori" d="M430,238 L465,230 L510,228 L528,240 L525,265 L510,292 L478,298 L450,295 L432,272 Z"/>
-      <path id="iwate" class="pref-path has-creator" data-pref="iwate" d="M510,228 L535,222 L550,235 L558,270 L555,320 L545,355 L525,368 L505,365 L498,340 L500,295 L510,292 Z"/>
-      <path id="miyagi" class="pref-path has-creator" data-pref="miyagi" d="M450,295 L505,295 L500,340 L498,365 L488,390 L458,392 L440,375 L438,345 L440,318 Z"/>
-      <path id="akita" class="pref-path" data-pref="akita" d="M392,250 L432,245 L430,295 L430,350 L408,362 L385,348 L378,318 L382,282 Z"/>
-      <path id="yamagata" class="pref-path has-creator" data-pref="yamagata" d="M385,348 L408,362 L430,350 L440,375 L438,400 L418,415 L388,408 L372,390 L375,365 Z"/>
-      <path id="fukushima" class="pref-path" data-pref="fukushima" d="M372,390 L418,415 L438,400 L488,390 L500,415 L490,448 L460,455 L418,458 L390,455 L368,440 L365,415 Z"/>
-      <path id="ibaraki" class="pref-path" data-pref="ibaraki" d="M490,448 L525,440 L538,452 L535,498 L515,510 L495,505 L482,490 Z"/>
-      <path id="tochigi" class="pref-path" data-pref="tochigi" d="M452,452 L490,448 L482,490 L460,498 L442,482 L438,462 Z"/>
-      <path id="gunma" class="pref-path" data-pref="gunma" d="M412,448 L452,452 L442,482 L428,495 L405,490 L395,470 Z"/>
-      <path id="saitama" class="pref-path" data-pref="saitama" d="M438,490 L460,490 L465,508 L450,522 L425,522 L418,508 Z"/>
-      <path id="chiba" class="pref-path" data-pref="chiba" d="M478,498 L512,492 L530,498 L538,512 L528,538 L508,548 L485,540 L475,520 Z"/>
-      <path id="tokyo" class="pref-path" data-pref="tokyo" d="M458,498 L478,498 L478,520 L458,518 Z"/>
-      <path id="kanagawa" class="pref-path" data-pref="kanagawa" d="M440,518 L478,518 L482,530 L462,545 L440,540 L432,525 Z"/>
-      <path id="niigata" class="pref-path has-creator" data-pref="niigata" d="M372,340 L412,332 L435,340 L435,368 L418,380 L408,362 L385,348 L372,360 Z"/>
-      <path id="niigata2" class="pref-path has-creator" data-pref="niigata" d="M375,365 L418,380 L430,395 L412,408 L388,408 L375,395 Z"/>
-      <path id="toyama" class="pref-path has-creator" data-pref="toyama" d="M322,398 L368,390 L378,405 L372,430 L348,440 L322,432 L315,418 Z"/>
-      <path id="ishikawa" class="pref-path" data-pref="ishikawa" d="M298,358 L315,342 L330,352 L335,375 L328,398 L322,415 L308,432 L292,430 L285,412 L290,390 L295,372 Z"/>
-      <path id="fukui" class="pref-path" data-pref="fukui" d="M285,430 L322,422 L328,448 L318,468 L295,468 L278,455 Z"/>
-      <path id="yamanashi" class="pref-path" data-pref="yamanashi" d="M425,495 L452,490 L455,512 L440,525 L415,525 L412,508 Z"/>
-      <path id="nagano" class="pref-path" data-pref="nagano" d="M385,448 L425,445 L432,460 L430,495 L412,508 L388,508 L365,492 L358,468 L362,452 Z"/>
-      <path id="shizuoka" class="pref-path" data-pref="shizuoka" d="M415,525 L452,512 L458,530 L450,558 L428,565 L402,558 L390,542 Z"/>
-      <path id="aichi" class="pref-path has-creator" data-pref="aichi" d="M358,492 L392,488 L412,490 L415,525 L390,542 L365,538 L348,515 L348,495 Z"/>
-      <path id="gifu" class="pref-path" data-pref="gifu" d="M348,452 L388,448 L395,465 L395,488 L365,492 L345,478 L335,460 Z"/>
-      <path id="mie" class="pref-path" data-pref="mie" d="M348,492 L365,490 L368,535 L355,562 L335,572 L318,558 L322,528 L332,512 Z"/>
-      <path id="shiga" class="pref-path" data-pref="shiga" d="M308,458 L335,455 L342,468 L350,488 L332,508 L308,505 L298,490 L298,472 Z"/>
-      <path id="kyoto" class="pref-path" data-pref="kyoto" d="M278,448 L308,445 L308,458 L298,472 L298,490 L282,492 L268,478 L268,462 Z"/>
-      <path id="osaka" class="pref-path" data-pref="osaka" d="M298,490 L312,505 L308,520 L285,528 L275,512 L285,498 Z"/>
-      <path id="hyogo" class="pref-path has-creator" data-pref="hyogo" d="M250,445 L278,445 L268,465 L268,492 L275,512 L262,526 L242,522 L232,502 L240,468 Z"/>
-      <path id="nara" class="pref-path" data-pref="nara" d="M285,498 L308,492 L312,505 L305,522 L308,538 L285,545 L270,535 L268,516 Z"/>
-      <path id="wakayama" class="pref-path" data-pref="wakayama" d="M268,535 L285,545 L308,538 L316,555 L305,568 L280,578 L255,568 L248,548 L252,532 Z"/>
-      <path id="tottori" class="pref-path is-live" data-pref="tottori" d="M212,432 L248,424 L278,428 L288,442 L278,452 L248,455 L218,452 L208,440 Z"/>
-      <path id="shimane" class="pref-path" data-pref="shimane" d="M170,432 L212,432 L208,448 L195,458 L168,455 L158,442 Z"/>
-      <path id="okayama" class="pref-path" data-pref="okayama" d="M238,450 L278,445 L288,472 L268,485 L238,485 L220,472 Z"/>
-      <path id="hiroshima" class="pref-path" data-pref="hiroshima" d="M192,455 L238,450 L220,475 L238,488 L220,505 L198,508 L178,498 L175,478 Z"/>
-      <path id="yamaguchi" class="pref-path" data-pref="yamaguchi" d="M152,462 L192,455 L175,480 L178,498 L162,512 L142,512 L132,498 L146,475 Z"/>
-      <path id="kagawa" class="pref-path" data-pref="kagawa" d="M262,495 L295,490 L300,502 L285,510 L262,508 Z"/>
-      <path id="tokushima" class="pref-path" data-pref="tokushima" d="M298,495 L318,490 L325,505 L320,538 L305,545 L292,525 Z"/>
-      <path id="ehime" class="pref-path" data-pref="ehime" d="M225,498 L262,492 L262,510 L252,535 L228,540 L212,525 L212,508 Z"/>
-      <path id="kochi" class="pref-path has-creator" data-pref="kochi" d="M210,525 L252,535 L262,510 L285,510 L298,522 L305,545 L295,558 L268,568 L238,562 L208,548 Z"/>
-      <path id="fukuoka" class="pref-path has-creator" data-pref="fukuoka" d="M118,482 L158,478 L175,485 L175,505 L158,518 L128,518 L112,502 Z"/>
-      <path id="saga" class="pref-path" data-pref="saga" d="M108,502 L132,498 L132,522 L115,528 L98,518 Z"/>
-      <path id="nagasaki" class="pref-path" data-pref="nagasaki" d="M86,508 L112,502 L108,522 L98,542 L82,548 L76,532 L78,518 Z"/>
-      <path id="oita" class="pref-path has-creator" data-pref="oita" d="M162,478 L198,472 L210,485 L205,512 L185,522 L162,518 L152,502 Z"/>
-      <path id="kumamoto" class="pref-path" data-pref="kumamoto" d="M128,518 L162,518 L165,542 L148,558 L128,558 L112,545 L112,528 Z"/>
-      <path id="miyazaki" class="pref-path" data-pref="miyazaki" d="M162,518 L195,512 L202,532 L198,562 L178,572 L158,562 L148,548 L165,542 Z"/>
-      <path id="kagoshima" class="pref-path" data-pref="kagoshima" d="M112,545 L148,548 L158,562 L148,582 L122,588 L102,572 L100,552 Z"/>
-      <circle class="live-pulse" cx="248" cy="440" r="6" style="animation-delay:0s"/>
-      <circle class="live-pulse" cx="248" cy="440" r="6" style="animation-delay:1.25s"/>
+    <svg id="japan-map" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+      <g id="map-paths"></g>
+      <g id="map-pulses"></g>
     </svg>
 
     <div class="map-legend">
@@ -2216,22 +2171,115 @@ function showPanel(prefId) {
   document.getElementById('panel-teaser').textContent = d.teaserEn ? (isJp() ? d.teaserJp : d.teaserEn) : '';
 }
 
-document.querySelectorAll('.pref-path').forEach(path => {
-  const prefId = path.dataset.pref;
-  if (!prefId) return;
-  path.addEventListener('mouseenter', () => {
-    showPanel(prefId);
-    document.querySelectorAll('.pref-path').forEach(p => p.classList.remove('active-pref'));
-    document.querySelectorAll('[data-pref="' + prefId + '"]').forEach(p => p.classList.add('active-pref'));
+// ── REAL JAPAN MAP RENDERING (d3 + topojson) ──
+// JIS prefecture code (1-47) → data-pref key
+const PREF_CODE_TO_KEY = {
+  1:'hokkaido',2:'aomori',3:'iwate',4:'miyagi',5:'akita',6:'yamagata',7:'fukushima',
+  8:'ibaraki',9:'tochigi',10:'gunma',11:'saitama',12:'chiba',13:'tokyo',14:'kanagawa',
+  15:'niigata',16:'toyama',17:'ishikawa',18:'fukui',19:'yamanashi',20:'nagano',
+  21:'gifu',22:'shizuoka',23:'aichi',24:'mie',25:'shiga',26:'kyoto',27:'osaka',28:'hyogo',
+  29:'nara',30:'wakayama',31:'tottori',32:'shimane',33:'okayama',34:'hiroshima',35:'yamaguchi',
+  36:'tokushima',37:'kagawa',38:'ehime',39:'kochi',40:'fukuoka',41:'saga',42:'nagasaki',
+  43:'kumamoto',44:'oita',45:'miyazaki',46:'kagoshima',47:'okinawa'
+};
+
+function attachPathEvents() {
+  document.querySelectorAll('.pref-path').forEach(path => {
+    const prefId = path.dataset.pref;
+    if (!prefId) return;
+    path.addEventListener('mouseenter', () => {
+      showPanel(prefId);
+      document.querySelectorAll('.pref-path').forEach(p => p.classList.remove('active-pref'));
+      document.querySelectorAll('[data-pref="' + prefId + '"]').forEach(p => p.classList.add('active-pref'));
+    });
+    path.addEventListener('click', (e) => {
+      const d = prefs[prefId];
+      if (d && d.anchor) {
+        e.preventDefault();
+        document.getElementById(d.anchor)?.scrollIntoView({ behavior:'smooth' });
+      }
+    });
   });
-  path.addEventListener('click', (e) => {
-    const d = prefs[prefId];
-    if (d && d.anchor) {
-      e.preventDefault();
-      document.getElementById(d.anchor)?.scrollIntoView({ behavior:'smooth' });
-    }
-  });
-});
+}
+
+(async function renderJapanMap() {
+  const svg = document.getElementById('japan-map');
+  const pathsGroup = document.getElementById('map-paths');
+  const pulsesGroup = document.getElementById('map-pulses');
+  if (!svg || !pathsGroup) return;
+
+  try {
+    const res = await fetch('https://cdn.jsdelivr.net/gh/dataofjapan/land@master/japan.topojson');
+    const topo = await res.json();
+    const objKey = Object.keys(topo.objects)[0];
+    const geo = topojson.feature(topo, topo.objects[objKey]);
+
+    const W = 600, H = 700;
+    const projection = d3.geoMercator().fitSize([W, H], geo);
+    const pathGen = d3.geoPath(projection);
+
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    geo.features.forEach((feature) => {
+      const props = feature.properties || {};
+      // Try multiple property key possibilities for prefecture code
+      const code = props.id || props.pref || props.PREF || props.code || props.JCODE || props.N03_007;
+      let key = PREF_CODE_TO_KEY[parseInt(code, 10)];
+      // Fallback: match by Japanese name
+      if (!key && (props.nam_ja || props.name_ja)) {
+        const jaName = (props.nam_ja || props.name_ja).replace(/(都|道|府|県)$/, '');
+        const NAME_MAP = {
+          '北海':'hokkaido','青森':'aomori','岩手':'iwate','宮城':'miyagi','秋田':'akita',
+          '山形':'yamagata','福島':'fukushima','茨城':'ibaraki','栃木':'tochigi','群馬':'gunma',
+          '埼玉':'saitama','千葉':'chiba','東京':'tokyo','神奈川':'kanagawa','新潟':'niigata',
+          '富山':'toyama','石川':'ishikawa','福井':'fukui','山梨':'yamanashi','長野':'nagano',
+          '岐阜':'gifu','静岡':'shizuoka','愛知':'aichi','三重':'mie','滋賀':'shiga',
+          '京都':'kyoto','大阪':'osaka','兵庫':'hyogo','奈良':'nara','和歌山':'wakayama',
+          '鳥取':'tottori','島根':'shimane','岡山':'okayama','広島':'hiroshima','山口':'yamaguchi',
+          '徳島':'tokushima','香川':'kagawa','愛媛':'ehime','高知':'kochi','福岡':'fukuoka',
+          '佐賀':'saga','長崎':'nagasaki','熊本':'kumamoto','大分':'oita','宮崎':'miyazaki',
+          '鹿児島':'kagoshima','沖縄':'okinawa'
+        };
+        key = NAME_MAP[jaName];
+      }
+      if (!key) return;
+
+      const d = prefs[key];
+      let cls = 'pref-path';
+      if (d) {
+        if (d.status === 'live') cls += ' is-live';
+        else if (d.status === 'soon') cls += ' has-creator';
+      }
+
+      const el = document.createElementNS(SVGNS, 'path');
+      el.setAttribute('d', pathGen(feature));
+      el.setAttribute('class', cls);
+      el.setAttribute('data-pref', key);
+      el.setAttribute('id', key);
+      pathsGroup.appendChild(el);
+
+      // Add pulse for live prefectures (Tottori)
+      if (d && d.status === 'live') {
+        const centroid = pathGen.centroid(feature);
+        if (!isNaN(centroid[0])) {
+          [0, 1.25].forEach(delay => {
+            const c = document.createElementNS(SVGNS, 'circle');
+            c.setAttribute('class', 'live-pulse');
+            c.setAttribute('cx', centroid[0]);
+            c.setAttribute('cy', centroid[1]);
+            c.setAttribute('r', '6');
+            c.style.animationDelay = delay + 's';
+            pulsesGroup.appendChild(c);
+          });
+        }
+      }
+    });
+
+    attachPathEvents();
+  } catch (err) {
+    console.error('Failed to load Japan map:', err);
+    svg.innerHTML = '<text x="300" y="350" text-anchor="middle" fill="#8c8078" font-size="14">Map unavailable</text>';
+  }
+})();
 
 function setLang(lang) {
   document.body.className = lang;
